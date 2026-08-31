@@ -1,0 +1,54 @@
+---
+title: When something breaks
+description: Paid but no email, paid but no shirt. Try these before a refund.
+---
+
+# When something breaks
+
+**When you need this:** something looks wrong. Try these before a refund.
+
+Each row is: what you see → one action.
+
+## Public site says opening soon
+
+Until live Stripe is proven, guests may see opening soon. The dashboard still opens.
+
+**Action:** log in at [auth/login](https://www.worshippersoftruth.com/auth/login). **Return to website** on the live site. If the public door is wrong after live Stripe is proven, text SAVAGE.
+
+## Cannot log into the dashboard
+
+**Action:** URL must be [auth/login](https://www.worshippersoftruth.com/auth/login). Use **`yahovah`** and the password in the private [logins file](/logins), or **Email me a login link** (mail from `admin@` → `hopkinstinka@gmail.com`). Then text SAVAGE. More: [Dashboard](/dashboard).
+
+## Buy Now is a blank box
+
+**Action:** do not touch Printify. Text SAVAGE — usually a Stripe key marked Sensitive in the host.
+
+## Paid in Stripe, nothing in Orders
+
+**Action:** do not charge them again. Stripe → Developers → Webhooks → that event should return **200**. Wait a minute and refresh Orders. If Stripe succeeded and the webhook failed, SAVAGE can replay the event. More: [Stripe](/stripe).
+
+## Audiobook paid, no email / link dead
+
+**Action:** Resend → Emails. Spam for `order@worshippersoftruth.com`. Dashboard → order → **Re-mint**. Do not refund until it is known this is not mail. More: [Order email](/email).
+
+Link errors: expired (30 days) or a site secret was rotated (all old links die). Re-mint.
+
+## Tee paid, nothing in Printify
+
+**Action:** confirm **Settings → Where Printify sends the tee** is complete. Then confirm shop **WORSHIPPERS OF TRUTH** (`28665275`). Search by date. **On hold** is success while auto-print is off. If the order page says the tee-arrive address was missing, save it and text SAVAGE — that paid tee was not sent to Printify and was not addressed to the buyer. If the address is saved and Printify is still empty, often a size that is on the site but off in Printify. Place **one** manual Printify order only after it is sure the first one does not exist. More: [Printify](/printify).
+
+## Shirt printed, no book
+
+**Action:** there is no software fix. Ship the book, apologize, treat the dashboard hardcover banner as law.
+
+## Two shirts for one payment
+
+**Action:** cancel the extra in Printify immediately if it is still on hold.
+
+## Teaching pasted, player is blank on Teachings
+
+**Action:** the video must be YouTube **Unlisted** or **Public** with **Allow embedding** on. Paste a watch / `youtu.be` link, not a channel, playlist, or Facebook URL. Full walk: [Teachings](/teachings).
+
+## Still stuck
+
+In the WOT iMessage group, send: what the buyer paid, Stripe payment id if available, dashboard order number, and whether Printify shows a row. Do not send API keys.

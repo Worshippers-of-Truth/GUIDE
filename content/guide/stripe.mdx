@@ -1,0 +1,49 @@
+---
+title: Stripe
+description: Live keys, a refund, or a payout question.
+---
+
+# Stripe
+
+**When you need this:** turning on real cards, a refund, or a payout question.
+
+<Todo>
+
+## TO DO — live keys
+
+The site is still on **Stripe test**. Real cards will not work until live keys are on Vercel.
+
+1. Stripe → live mode. Copy the live publishable key and secret key.
+2. Add a **live** webhook to `https://worshippersoftruth.com/api/webhooks/stripe`. Copy the signing secret. Test-mode secrets do not validate live events.
+3. Put those three values on Vercel Production. **Do not paste secret keys into GitHub.**
+4. Buy **$4.41** and **$30** with real cards. Confirm email + Orders. Refund both.
+
+This is also the first item on [What is left](/todo) and the [Home](/).
+
+</Todo>
+
+Login: [dashboard.stripe.com](https://dashboard.stripe.com). This is the **ministry** Stripe. Money goes to the ministry bank. Stripe is **TODO — live keys, not a login password.**
+
+Prices on the site ($4.41 and $30) live in the website, not in Stripe’s product catalog. Changing a Product inside Stripe does nothing to checkout.
+
+## Do this
+
+- After a sale: Payments should say **Succeeded**, and [Dashboard → Orders](https://www.worshippersoftruth.com/dashboard/orders) should show a paid row.
+- Refunds happen **in Stripe**, not in the ministry dashboard: Payments → the charge → **Refund**. If the shirt already printed, Printify is a separate step.
+- Until live keys are on the site, the public page stays behind opening soon. Test mode is fine for practicing.
+
+Do not create a second Stripe account to “get back in.” Do not put keys in GitHub or iMessage.
+
+## Test vs live
+
+The toggle at the top is **Test mode**. Test cards (`4242…`) are fake. Live cards are real, then payouts to the bank. Live webhooks use a different signing secret than test — they cannot be mixed.
+
+## Payouts
+
+If **Activate payments** appears, finish the profile: legal name, address, books and apparel, **bank routing and account**. Wrong bank numbers are slow to undo. Card fees are Stripe’s, under Settings → Pricing. Payouts still go to the connected bank.
+
+## Real cards (when ready)
+
+SAVAGE (or a developer invited as **Developer** — they cannot move the money) puts live keys on Vercel, adds a live webhook, and redeploys. Then buy **$4.41** and **$30** with real cards, confirm email + Printify + dashboard rows, and **refund both**. Only then lift opening soon.
+
+The WOT TEAM is not automatically copied on buyer emails. Watch the dashboard and Stripe. More: [Order email](/email) · [When something breaks](/when-something-breaks).

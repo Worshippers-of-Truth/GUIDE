@@ -1,0 +1,50 @@
+---
+title: Pirate Ship
+description: Labels — spreadsheet, not an API.
+---
+
+# Pirate Ship
+
+**When you need this:** a tee sold and a shipping label is needed. Spreadsheet only — not an API.
+
+Login: [ship.pirateship.com](https://ship.pirateship.com) as **`admin@worshippersoftruth.com`**. Password is in the private [logins file](/logins). Inbox for that mailbox is `hopkinstinka@gmail.com`.
+
+Pirate Ship does **not** offer an API. There is no API key. The shop never calls Pirate Ship from checkout. Stripe already collected the buyer address at Buy Now. That buyer address is the **box** — Printify already sent the blank tee to the address in Settings.
+
+Ship-from is **the Tampa address inside Pirate Ship**, not a column in the spreadsheet.
+
+## Every tee (after the one-time setup)
+
+1. Dashboard → **Orders** → **Download for Pirate Ship**. Prefer the XLSX button. Filename `pirateship-orders-YYYY-MM-DD.xlsx`. The page shows how many rows are ready and how many are missing an address. Incomplete rows go on a second sheet named `needs-address`.
+2. [ship.pirateship.com](https://ship.pirateship.com) → Ship → upload spreadsheet.
+3. Pick the saved package **Tee + hardcover** if one was made. The sheet already fills 40 oz and 12 × 9 × 2; those numbers override the saved package.
+4. Check **Email recipients** so buyers get Pirate Ship tracking (Email Address is in the file).
+5. Buy labels.
+6. **Export** / **Export Data** from the Ship page.
+7. Back on **Orders**, **Import Pirate Ship tracking**. Drop that XLSX (or CSV). Rows match on **Order ID**. Tracking is written and the order is marked shipped (buyer mail from `order@`). Already-shipped rows are skipped.
+
+On one tee order, the same Download button is just that row.
+
+CSV is “Also download CSV”. Pirate Ship warns that CSV opened in Excel strips zip leading zeros (02134) and turns tracking into scientific notation. Prefer XLSX.
+
+## One-time (first upload)
+
+Map columns once. After that Pirate Ship remembers the header titles.
+
+| Spreadsheet header | Pirate Ship field |
+|---|---|
+| Name | Name |
+| Address Line 1 | Address |
+| Zipcode | Zip |
+| Weight Ounces | Weight override |
+| Length / Width / Height | overrides |
+| Order ID | Order ID (rubber stamp — dashboard order number) |
+| Contents | Rubber Stamp (`Tee + hardcover`) |
+
+Save a package named **Tee + hardcover** with insurance if wanted. Combined size in the sheet: tee 8 oz 12×9×1 + hardcover 32 oz 10×8×2, larger box → **40 oz, 12 × 9 × 2**.
+
+Do not put origin / ship-from in the spreadsheet. Tampa is already in the Pirate Ship account.
+
+## Pack the box
+
+Printify prints the **shirt** and sends it to the tee-arrive address in Settings. Pack the Consciousness hardcover from in-hand stock and Pirate Ship the box to the **buyer**. Auto-print stays off. — [Printify](/printify) · [Pack a tee](/packing).

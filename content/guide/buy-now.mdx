@@ -1,0 +1,48 @@
+---
+title: Buy Now
+description: Two live products. Guest checkout. No cart.
+---
+
+# Buy Now
+
+**When you need this:** how a shopper pays, and what they get.
+
+Shoppers never create an account. **Buy Now** on the product page is checkout.
+
+## Two live products
+
+| Product | Price | The buyer gets |
+|---|---|---|
+| The Audiobook | **$4.41** (Matthew 4:4 — never round it) | A 30-day download email. Digital. No box. |
+| The Kingdom Pillars Tee | **$30** | Shirt from Printify **plus the Consciousness hardcover in the same box** |
+
+There is no cart. `/shop/cart` redirects to `/shop`.
+
+Prices live in the website, not in Stripe’s product catalog. Changing a Product inside Stripe does nothing to checkout. Those numbers are not a dashboard field.
+
+## What happens after they pay
+
+```
+Buyer pays (Stripe)
+        │
+        ├─► Audiobook: email from order@ with a 30-day link
+        │
+        └─► Tee: Printify prints the shirt
+                 Pack the hardcover
+                 Download for Pirate Ship → labels at ship.pirateship.com
+                 Import tracking (or Mark shipped)
+```
+
+The WOT TEAM is not automatically copied on buyer emails. Watch the dashboard and Stripe. A copy of shopper mail lands at `admin@` → `hopkinstinka@gmail.com`.
+
+## Guest checkout stays
+
+Orders can have no dashboard user attached. That is correct. Guest customers show as guest + email.
+
+## Until live Stripe
+
+The site is still on **Stripe test**. Real cards will not work until live keys are on Vercel. That is the first item on [What is left](/todo).
+
+If Buy Now is a blank box: do not touch Printify. Text SAVAGE — usually a Stripe key marked Sensitive in the host.
+
+More: [Stripe](/stripe) · [Day to day](/day-to-day)

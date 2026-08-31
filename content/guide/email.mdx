@@ -1,0 +1,41 @@
+---
+title: Order email
+description: A buyer did not get a download or confirmation.
+---
+
+# Order email
+
+**When you need this:** a buyer did not get a download or confirmation.
+
+The **site** sends shopper mail through Resend, from:
+
+`Worshippers of Truth <order@worshippersoftruth.com>`
+
+Replies and a copy go to `admin@worshippersoftruth.com`. That mailbox **now routes to `hopkinstinka@gmail.com`**. Domain `worshippersoftruth.com` is **verified** in Resend with sending on. That is a sender allowlist, not DNS. **Do not point MX at Resend** — inbound aliases stay on Cloudflare. People writing **to** the ministry use Cloudflare forwarding. Different pipes.
+
+Login for Resend: [resend.com](https://resend.com). Password is in the private [logins file](/logins).
+
+## Do this
+
+If a buyer says nothing arrived:
+
+1. Do not refund yet if this is an audiobook — it may be mail, not money.
+2. Resend → **Emails**: delivered, bounced, or missing?
+3. Ask them to check spam for `order@worshippersoftruth.com`.
+4. Dashboard → that order → **Re-mint audiobook link** (audiobook only).
+5. If re-mint also fails, [When something breaks](/when-something-breaks).
+
+A **copy** of shopper mail lands at `admin@`. Still watch Orders + Stripe + Resend’s Emails log.
+
+Do not point domain MX records at Resend. That kills inbound aliases. Do not send shoppers a raw file URL.
+
+## What the site sends
+
+| When | Who gets it | From | Replies / copy |
+|---|---|---|---|
+| Tee paid | Buyer — order confirmed | `order@` | `admin@` |
+| Audiobook paid | Buyer — download link, **30 days** | `order@` | `admin@` |
+| Mark shipped | Buyer — tracking number when one exists | `order@` | `admin@` |
+| Re-mint audiobook | Buyer — new 30-day link | `order@` | `admin@` |
+| **Email me a login link** | The operator — dashboard link, 15 minutes | `admin@` | `admin@` |
+| Contact form | The operator — plus a row in Dashboard → Inbox | `admin@` | `admin@` (Reply-To is the visitor) |

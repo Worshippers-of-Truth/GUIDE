@@ -1,0 +1,50 @@
+---
+title: Printify
+description: A tee sold, another size is wanted, or an order is sitting on hold.
+---
+
+# Printify
+
+**When you need this:** a tee sold, another size is wanted, or an order is sitting on hold.
+
+Login: [printify.com](https://printify.com) — password in the private [logins file](/logins).
+
+Shop name: **WORSHIPPERS OF TRUTH**  
+Shop id: **`28665275`**
+
+If the shop switcher shows any other store, **stop** and switch.
+
+## Do this
+
+1. Set **Dashboard → Settings → Where Printify sends the tee** (name, street, city, state, ZIP, country). Printify sends the blank shirt **there**, not to the buyer. Until that address is saved, the site will not create a Printify order — it will not fall back to the buyer.
+2. Printify prints the **shirt only**. Pack the **Consciousness hardcover** from in-hand stock into the same box.
+3. After a $30 sale, the Printify order is often **On hold**. That is correct while auto-print is off.
+4. Check size and colour. Release / send to production when it is time to print.
+5. When the tee arrives: pack the book. Dashboard → **Orders** → **Download for Pirate Ship** → upload at [ship.pirateship.com](https://ship.pirateship.com) as **`admin@worshippersoftruth.com`**. The label is the **buyer** address on the order. Map columns once. Prefer the XLSX file. Full steps: [Pirate Ship](/pirate-ship).
+6. When the box is gone, **Import Pirate Ship tracking** on Orders (or **Mark as shipped**). That button does not talk to Printify. The shipped email from `order@` includes the tracking number from the import.
+
+Do not place a second Printify order “to be safe.” A duplicate prints a second shirt on the Printify card. Do not skip the hardcover. Do not turn auto-print on.
+
+## A paid tee
+
+1. Buyer pays $30 on the site (Buy Now).
+2. The site creates a Printify order labelled like `WOT · …`, addressed to the tee-arrive address in Settings.
+3. Release it when it is time to print.
+4. Printify ships the shirt to the Settings address. Pack the book.
+5. Print a Pirate Ship label to the buyer, then import the tracking export back on Orders.
+
+Audiobook-only orders never touch Printify.
+
+The $30 lands in Stripe. Printify then charges **the Printify card** the blank + print + their shipping. Keep a working card under Printify → Payments.
+
+## Another size or colour
+
+The website only lists sizes a developer copied from Printify. Enable the size in **this** shop, then send SAVAGE the **numeric variant id** (not just “White XL”). Until that is deployed, the new size will not appear at checkout.
+
+A hoodie or second product is the same idea, plus a decision: does it include the hardcover? Ask SAVAGE.
+
+## Auto-print
+
+Leave auto-production **off**. If auto-print is on during test Stripe, Printify still prints a **real** shirt.
+
+If the site stops creating Printify orders, first confirm the tee-arrive address is saved. Then the API token in Vercel is the usual cause — ask SAVAGE. Do not use a token from any other shop.

@@ -1,0 +1,85 @@
+---
+title: What is left
+description: Stripe live keys first. Then a few house chores this week.
+---
+
+# What is left
+
+Front door: [Home](/). Passwords: [Logins](/logins).
+
+`admin@worshippersoftruth.com` now routes to `hopkinstinka@gmail.com`. The WOT TEAM can log in to everything that uses that mailbox.
+
+The public site still says opening soon on purpose. The dashboard still works.
+
+<Todo>
+
+## TO DO — Stripe live keys (so the shop can take real money)
+
+The site is still on **Stripe test**. Real cards will not work until live keys are on Vercel.
+
+**What:** switch Vercel Stripe keys from test to live, then prove two real purchases.
+
+**Why:** this is what lets the shop take real money.
+
+**Do this:**
+
+1. Stripe → live mode. Copy the live **publishable** key and **secret** key.
+2. Add a **live** webhook to `https://worshippersoftruth.com/api/webhooks/stripe`. Copy the signing secret (`whsec_…`). Test-mode secrets do not validate live events.
+3. SAVAGE (or a developer invited as **Developer**) puts those three values on Vercel Production. **Do not paste secret keys into GitHub.**
+4. Buy the audiobook at **$4.41** and the Kingdom Pillars Tee at **$30** with real cards.
+5. Confirm: email from `order@`, a row on **Orders**, and a Printify order for the tee.
+6. **Refund both** in Stripe.
+
+**Done when:** both charges are refunded, and the WOT TEAM has asked SAVAGE to lift opening soon.
+
+More: [Stripe](/stripe).
+
+</Todo>
+
+YouTube hosting stays YouTube unless more work is paid. Native teaching file upload stays locked.
+
+## Also this week
+
+### 1. Log into the dashboard
+
+Open [auth/login](https://www.worshippersoftruth.com/auth/login). Type **`yahovah`**. Password is in the private logins file. Click **Enter the Kingdom**. Or click **Email me a login link** — mail from `admin@` lasts 15 minutes.
+
+**Done when:** [the dashboard](https://www.worshippersoftruth.com/dashboard) opens. The public site can still say opening soon.
+
+### 2. Mailbox `admin@worshippersoftruth.com`
+
+Confirm inbound mail lands in `hopkinstinka@gmail.com`. Copies of shopper mail, the contact form, and replies all go here. Do not point domain MX at Resend.
+
+More: [Order email](/email).
+
+### 3. Pirate Ship (spreadsheet labels — no API)
+
+1. Open [ship.pirateship.com](https://ship.pirateship.com). Log in as **`admin@worshippersoftruth.com`**. Password is in the logins file.
+2. **One-time:** Dashboard → **Orders → Download for Pirate Ship**. Upload at Pirate Ship → Ship → upload. Map columns once. Save a package named **Tee + hardcover**. Ship-from is the Tampa address **in Pirate Ship**, not in the spreadsheet.
+3. **Every tee after that:** Download → drop the file → buy labels → Pirate Ship **Export** tracking → **Import Pirate Ship tracking** on Orders.
+
+More: [Pirate Ship](/pirate-ship).
+
+### 4. Tee-arrive address and Printify
+
+1. Dashboard → **Settings → Where Printify sends the tee**. Save name, street, city, state, ZIP, country. Printify will not fall back to the buyer.
+2. [printify.com](https://printify.com) — shop **WORSHIPPERS OF TRUTH**, id `28665275`. Auto-print stays **off**.
+3. When the tee arrives: pack the hardcover, Pirate Ship the box to the buyer, mark shipped.
+
+More: [Printify](/printify) · [Pack a tee](/packing).
+
+### 5. Practice Rooms and YouTube
+
+1. Dashboard → **Four Ways In** (tabs **1–4**). Then **Site copy** (Home, About, Pages, Videos, Music).
+2. **Settings → Rooms.** Set a password for T-POP and NURTUR. Walk the room signed in. Leave them held until they are ready to open.
+3. Upload a teaching to YouTube. Paste the **video** link under Site copy → Videos.
+
+More: [YouTube + Videos](/videos) · [Rooms](/rooms).
+
+## Later (not this week)
+
+1. **Cloudflare payment card** — so the About-photo file bucket can move into the ministry account. The website itself does not run on Cloudflare.
+2. **Vercel Pro in the ministry’s name** — Hobby cannot take shop payments. Audiobook files travel with that transfer.
+3. **Native teaching file upload** stays locked. Upload on YouTube, then paste the link. There is no dashboard toggle.
+
+Until then, SAVAGE’s accounts keep hosting the site and the photo bucket.
