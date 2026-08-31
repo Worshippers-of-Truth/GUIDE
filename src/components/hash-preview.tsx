@@ -10,9 +10,9 @@ function HashButton() {
     <button
       type="submit"
       disabled={pending}
-      className="h-11 border border-gold bg-gold px-5 font-[var(--font-display)] text-xs uppercase tracking-[0.18em] text-[#faf9f6] disabled:opacity-70"
+      className="h-11 border border-gold bg-gold px-5 text-sm font-semibold text-[#fbf8f0] disabled:opacity-70"
     >
-      {pending ? "Hashing…" : "Make a hash"}
+      {pending ? "Working…" : "Make a hash"}
     </button>
   );
 }
@@ -30,14 +30,14 @@ export function HashPreview() {
   }
 
   return (
-    <section className="mt-12 border border-gold/25 px-5 py-6">
-      <h2 className="font-[var(--font-display)] text-2xl">
-        Optional: make a hash
-      </h2>
-      <p className="mt-3 font-serif text-base leading-relaxed text-ash">
-        Type a word. This page shows the scrypt hash once so you can paste{" "}
-        <code className="text-gold">GUIDE_PASSWORD_HASH</code> on Vercel. It
-        does not save the word on this site.
+    <details className="mt-12 border border-gold/25 bg-cream/20 px-5 py-5">
+      <summary className="cursor-pointer font-[var(--font-display)] text-xl">
+        Advanced: make a hash (usually SAVAGE)
+      </summary>
+      <p className="mt-3 text-base leading-relaxed text-ash">
+        You do not need this for day-to-day work. Type a word only if you were
+        asked to paste a hash into Vercel instead of the plain word. This page
+        does not save the word.
       </p>
       <form action={onSubmit} className="mt-5 flex flex-col gap-3 sm:flex-row">
         <label className="sr-only" htmlFor="hash-preview">
@@ -49,13 +49,13 @@ export function HashPreview() {
           type="password"
           autoComplete="new-password"
           required
-          className="h-11 flex-1 border border-gold/40 bg-background/70 px-3 font-serif outline-none focus-visible:border-gold"
+          className="guide-search h-11 flex-1"
           placeholder="A new word"
         />
         <HashButton />
       </form>
       {error ? (
-        <p className="mt-3 font-serif text-sm text-[#9a3b2f]" role="alert">
+        <p className="mt-3 text-sm text-[#9a3b2f]" role="alert">
           {error}
         </p>
       ) : null}
@@ -64,6 +64,6 @@ export function HashPreview() {
           {hash}
         </p>
       ) : null}
-    </section>
+    </details>
   );
 }

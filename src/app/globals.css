@@ -2,30 +2,35 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --paper: #faf9f6;
-  --cream: #f3ead3;
+  --paper: #f6f1e4;
+  --page: #fbf8f0;
+  --cream: #efe6d0;
   --gold: #8b6914;
+  --gold-deep: #5c470e;
   --gold-bright: #c8973e;
-  --gold-soft: #e8d9a8;
-  --ink: #2a241c;
-  --ash: #6b6560;
+  --ink: #1c1814;
+  --ash: #5c564e;
   --void: #121010;
-  --char: #1a1814;
-  --background: var(--paper);
+  --background: var(--page);
   --foreground: var(--ink);
   --muted: var(--ash);
-  --line: color-mix(in srgb, var(--gold) 28%, transparent);
+  --line: color-mix(in srgb, var(--gold) 32%, transparent);
+  --sidebar: #f0e8d4;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
   --color-gold-bright: var(--gold-bright);
   --color-cream: var(--cream);
   --color-ink: var(--ink);
   --color-ash: var(--ash);
   --color-void: var(--void);
+  --color-paper: var(--paper);
+  --color-sidebar: var(--sidebar);
+  --font-sans: var(--font-source), "Segoe UI", sans-serif;
   --font-serif: Georgia, "Times New Roman", Times, serif;
   --font-display: var(--font-cormorant), Georgia, serif;
 }
@@ -33,10 +38,15 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: var(--void);
-    --foreground: #f0e6c4;
-    --muted: #b8b0a0;
-    --cream: #1f1b14;
-    --line: color-mix(in srgb, var(--gold-bright) 32%, transparent);
+    --page: #161310;
+    --paper: #1a1713;
+    --sidebar: #1c1814;
+    --foreground: #f3ead2;
+    --muted: #c4baa6;
+    --cream: #241f18;
+    --ink: #f3ead2;
+    --gold-deep: #e4c56a;
+    --line: color-mix(in srgb, var(--gold-bright) 36%, transparent);
   }
 }
 
@@ -54,50 +64,103 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.65;
   overflow-x: clip;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 80;
+  background: var(--gold);
+  color: #fbf8f0;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
 }
 
 .grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   background-size: 180px 180px;
-  opacity: 0.07;
+  opacity: 0.035;
 }
 
 .gold-bloom {
-  background:
-    radial-gradient(
-      ellipse 70% 50% at 50% 18%,
-      color-mix(in srgb, var(--gold) 18%, transparent),
-      transparent 62%
-    ),
-    radial-gradient(
-      ellipse 50% 40% at 80% 90%,
-      color-mix(in srgb, var(--gold) 8%, transparent),
-      transparent 55%
-    );
+  background: radial-gradient(
+    ellipse 80% 45% at 12% 0%,
+    color-mix(in srgb, var(--gold) 14%, transparent),
+    transparent 58%
+  );
+}
+
+.guide-search {
+  width: 100%;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  background: var(--page);
+  padding: 0 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--foreground);
+  outline: none;
+}
+
+.guide-search:focus-visible {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent);
+}
+
+.guide-search::placeholder {
+  color: var(--ash);
+}
+
+.guide-link,
+.guide-prose a {
+  color: var(--gold-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.guide-link:hover,
+.guide-prose a:hover {
+  color: var(--gold);
+}
+
+.guide-link-external::after {
+  content: "↗";
+  display: inline-block;
+  margin-left: 0.2em;
+  font-size: 0.78em;
+  text-decoration: none;
 }
 
 .guide-prose {
   --tw-prose-body: var(--foreground);
   --tw-prose-headings: var(--foreground);
-  --tw-prose-links: var(--gold);
+  --tw-prose-links: var(--gold-deep);
   --tw-prose-bold: var(--foreground);
   --tw-prose-quotes: var(--foreground);
   --tw-prose-quote-borders: var(--gold);
-  --tw-prose-code: var(--gold);
+  --tw-prose-code: var(--gold-deep);
   --tw-prose-th-borders: var(--line);
   --tw-prose-td-borders: var(--line);
   --tw-prose-counters: var(--gold);
   --tw-prose-bullets: var(--gold);
-  max-width: 40rem;
+  max-width: 42rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
 }
 
 .guide-prose h1 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  display: none;
 }
 
 .guide-prose h2,
@@ -105,42 +168,119 @@ body {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.02em;
+  color: var(--foreground);
 }
 
-.guide-prose a {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+.guide-prose h2 {
+  font-size: 1.65rem;
+  margin-top: 2.4rem;
 }
 
-.guide-prose table {
-  font-size: 0.95rem;
+.guide-prose h3 {
+  font-size: 1.28rem;
+  margin-top: 1.8rem;
+}
+
+.guide-prose p,
+.guide-prose li {
+  max-width: 42rem;
+}
+
+.guide-prose :where(code):not(pre code) {
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--gold-deep);
+  background: color-mix(in srgb, var(--cream) 70%, var(--background));
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--line);
 }
 
 .guide-prose pre {
-  background: color-mix(in srgb, var(--cream) 70%, var(--background));
+  background: color-mix(in srgb, var(--cream) 80%, var(--background));
   border: 1px solid var(--line);
   border-radius: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  overflow-x: auto;
 }
 
-.guide-prose code {
-  font-size: 0.88em;
+.guide-prose ol {
+  list-style: none;
+  counter-reset: steps;
+  padding-left: 0;
+}
+
+.guide-prose ol > li {
+  counter-increment: steps;
+  position: relative;
+  padding-left: 2.75rem;
+  margin-top: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.guide-prose ol > li::before {
+  content: counter(steps);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  display: flex;
+  height: 1.85rem;
+  width: 1.85rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 10%, var(--page));
+  color: var(--gold-deep);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.guide-table-wrap {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--cream) 35%, var(--background));
+}
+
+.guide-prose .guide-table-wrap table {
+  margin: 0;
+  font-size: 1rem;
+  width: 100%;
+}
+
+.guide-prose .guide-table-wrap th {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  background: color-mix(in srgb, var(--cream) 70%, var(--background));
+}
+
+.guide-prose .guide-table-wrap td,
+.guide-prose .guide-table-wrap th {
+  padding: 0.75rem 0.9rem;
+  vertical-align: top;
 }
 
 .guide-callout,
 .guide-todo {
   margin: 2rem 0;
-  padding: 1.35rem 1.5rem;
+  padding: 1.25rem 1.35rem 1.25rem 1.5rem;
   border: 1px solid var(--line);
+  border-left-width: 4px;
   background: color-mix(in srgb, var(--cream) 55%, var(--background));
 }
 
 .guide-todo {
-  border-color: var(--gold);
+  border-left-color: var(--gold);
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--gold) 10%, transparent),
-      transparent 48%
+      color-mix(in srgb, var(--gold) 12%, transparent),
+      transparent 42%
     ),
     color-mix(in srgb, var(--cream) 50%, var(--background));
 }
@@ -153,6 +293,55 @@ body {
 .guide-callout > :last-child,
 .guide-todo > :last-child {
   margin-bottom: 0;
+}
+
+.guide-path {
+  list-style: none;
+  margin: 1.25rem 0 1.75rem;
+  padding: 0;
+  counter-reset: path;
+}
+
+.guide-path li {
+  position: relative;
+  margin: 0;
+  padding: 0.95rem 1rem 0.95rem 3.4rem;
+  border: 1px solid var(--line);
+  background: var(--page);
+}
+
+.guide-path li + li {
+  border-top: 0;
+}
+
+.guide-path li::before {
+  counter-increment: path;
+  content: counter(path);
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  display: flex;
+  height: 1.7rem;
+  width: 1.7rem;
+  transform: translateY(-50%);
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: #fbf8f0;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.guide-heading-anchor {
+  color: inherit;
+  text-decoration: none;
+}
+
+.guide-heading-anchor:hover {
+  color: var(--gold-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
 }
 
 .scriptural-corners {
@@ -170,5 +359,11 @@ body {
   .scriptural-corners span {
     width: 2.25rem;
     height: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

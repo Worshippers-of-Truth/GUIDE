@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { NAV } from "@/lib/chapters";
 
@@ -11,13 +9,14 @@ export function GuideNav({
   onNavigate?: () => void;
 }) {
   return (
-    <nav aria-label="Guide" className="flex flex-col gap-8">
+    <nav aria-label="Guide pages" className="flex flex-col gap-8">
       {NAV.map((group) => (
         <div key={group.title}>
-          <p className="mb-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.22em] text-gold">
+          <p className="font-[var(--font-display)] text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">
             {group.title}
           </p>
-          <ul className="flex flex-col gap-1.5">
+          <p className="mt-1 text-sm leading-snug text-ash">{group.summary}</p>
+          <ul className="mt-3 flex flex-col">
             {group.items.map((item) => {
               const active = item.slug === current;
               return (
@@ -25,10 +24,10 @@ export function GuideNav({
                   <Link
                     href={item.href}
                     onClick={onNavigate}
-                    className={`block py-0.5 font-serif text-[0.98rem] leading-snug transition-colors ${
+                    className={`block border-l-2 py-2 pl-3 text-[1.02rem] leading-snug transition-colors ${
                       active
-                        ? "text-gold"
-                        : "text-foreground/80 hover:text-gold"
+                        ? "border-gold font-semibold text-gold-deep"
+                        : "border-transparent text-foreground/85 hover:border-gold/40 hover:text-gold-deep"
                     }`}
                     aria-current={active ? "page" : undefined}
                   >
@@ -40,22 +39,6 @@ export function GuideNav({
           </ul>
         </div>
       ))}
-      <div>
-        <p className="mb-3 font-[var(--font-display)] text-[10px] uppercase tracking-[0.22em] text-gold">
-          This guide
-        </p>
-        <Link
-          href="/settings"
-          onClick={onNavigate}
-          className={`block py-0.5 font-serif text-[0.98rem] ${
-            current === "settings"
-              ? "text-gold"
-              : "text-foreground/80 hover:text-gold"
-          }`}
-        >
-          Password & hold
-        </Link>
-      </div>
     </nav>
   );
 }

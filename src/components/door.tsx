@@ -12,9 +12,9 @@ function OpenDoorButton() {
       type="submit"
       disabled={pending}
       aria-busy={pending}
-      className="h-12 w-full border border-gold bg-gold font-[var(--font-display)] text-xs uppercase tracking-[0.18em] text-[#faf9f6] transition-transform active:scale-[0.98] disabled:opacity-70 sm:tracking-[0.24em]"
+      className="h-12 w-full border border-gold bg-gold text-sm font-semibold tracking-wide text-[#fbf8f0] transition-transform active:scale-[0.98] disabled:opacity-70"
     >
-      {pending ? "Opening…" : "Open the door"}
+      {pending ? "Opening…" : "Open the guide"}
     </button>
   );
 }
@@ -41,18 +41,15 @@ export function GuideDoor() {
           <ScripturalCorners />
 
           <div className="relative text-center">
-            <p className="font-[var(--font-display)] text-[10px] uppercase tracking-[0.22em] text-gold sm:tracking-[0.32em]">
+            <p className="font-[var(--font-display)] text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-gold-deep">
               WOT TEAM
-            </p>
-            <p className="mt-5 font-[var(--font-display)] text-[10px] uppercase tracking-[0.18em] text-ash sm:tracking-[0.28em]">
-              This guide is held
             </p>
             <h1 className="mt-4 font-[var(--font-display)] text-[2.15rem] font-semibold tracking-tight text-balance sm:text-5xl">
               The house book
             </h1>
-            <p className="mx-auto mt-5 max-w-sm font-serif text-base italic leading-relaxed text-ash text-pretty sm:text-lg">
-              Enter the word you were given. The pages open for you — not for
-              the street.
+            <p className="mx-auto mt-4 max-w-sm text-lg leading-relaxed text-ash text-pretty">
+              This is the team handbook. It is not the shop. Enter the word you
+              were given.
             </p>
           </div>
 
@@ -69,12 +66,12 @@ export function GuideDoor() {
               type="password"
               autoComplete="current-password"
               required
-              className="h-12 w-full min-w-0 border border-gold/40 bg-background/70 px-4 font-serif text-base text-foreground outline-none placeholder:text-ash/70 focus-visible:border-gold focus-visible:ring-2 focus-visible:ring-gold/30"
+              className="guide-search h-12"
               placeholder="The word"
             />
             {error ? (
               <p
-                className="font-serif text-sm text-[#9a3b2f] text-pretty"
+                className="text-sm leading-relaxed text-[#9a3b2f] text-pretty"
                 role="alert"
               >
                 {error}
@@ -82,6 +79,9 @@ export function GuideDoor() {
             ) : null}
             <OpenDoorButton />
           </form>
+          <p className="relative mx-auto mt-6 max-w-sm text-center text-sm leading-relaxed text-ash">
+            Forgot the word? Ask SAVAGE in the WOT iMessage group.
+          </p>
         </div>
       </div>
     </section>

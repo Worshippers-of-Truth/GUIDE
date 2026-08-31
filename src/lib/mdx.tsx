@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import remarkGfm from "remark-gfm";
+import { Path, PathStep } from "@/components/path";
 import { slugifyHeading } from "./content";
 
 function textOf(node: ReactNode): string {
@@ -21,7 +22,9 @@ function Heading({
   const id = props.id || slugifyHeading(textOf(children));
   return (
     <Tag id={id} className="scroll-mt-28">
-      {children}
+      <a href={`#${id}`} className="guide-heading-anchor">
+        {children}
+      </a>
     </Tag>
   );
 }
@@ -34,29 +37,45 @@ function Todo({ children }: { children: ReactNode }) {
   return <aside className="guide-todo">{children}</aside>;
 }
 
+function GuideAnchor({
+  href,
+  children,
+  ...props
+}: ComponentPropsWithoutRef<"a">) {
+  if (href?.startsWith("/")) {
+    return (
+      <Link href={href} className="guide-link" {...props}>
+        {children}
+      </Link>
+    );
+  }
+
+  const external = Boolean(href?.startsWith("http"));
+  return (
+    <a
+      href={href}
+      className={external ? "guide-link guide-link-external" : "guide-link"}
+      {...props}
+      {...(external ? { target: "_blank", rel: "noreferrer" } : undefined)}
+    >
+      {children}
+    </a>
+  );
+}
+
 const components = {
   Callout,
   Todo,
+  Path,
+  PathStep,
   h2: (props: ComponentPropsWithoutRef<"h2">) => <Heading as="h2" {...props} />,
   h3: (props: ComponentPropsWithoutRef<"h3">) => <Heading as="h3" {...props} />,
-  a: ({ href, children, ...props }: ComponentPropsWithoutRef<"a">) => {
-    if (href?.startsWith("/")) {
-      return (
-        <Link href={href} {...props}>
-          {children}
-        </Link>
-      );
-    }
-    return (
-      <a
-        href={href}
-        {...props}
-        rel={href?.startsWith("http") ? "noreferrer" : undefined}
-      >
-        {children}
-      </a>
-    );
-  },
+  a: GuideAnchor,
+  table: (props: ComponentPropsWithoutRef<"table">) => (
+    <div className="guide-table-wrap">
+      <table {...props} />
+    </div>
+  ),
 };
 
 export function GuideMdx({ source }: { source: string }) {

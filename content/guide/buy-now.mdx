@@ -3,10 +3,6 @@ title: Buy Now
 description: Two live products. Guest checkout. No cart.
 ---
 
-# Buy Now
-
-**When you need this:** how a shopper pays, and what they get.
-
 Shoppers never create an account. **Buy Now** on the product page is checkout.
 
 ## Two live products
@@ -22,16 +18,23 @@ Prices live in the website, not in Stripe’s product catalog. Changing a Produc
 
 ## What happens after they pay
 
-```
-Buyer pays (Stripe)
-        │
-        ├─► Audiobook: email from order@ with a 30-day link
-        │
-        └─► Tee: Printify prints the shirt
-                 Pack the hardcover
-                 Download for Pirate Ship → labels at ship.pirateship.com
-                 Import tracking (or Mark shipped)
-```
+**Audiobook**
+
+<Path>
+  <PathStep>Stripe takes $4.41</PathStep>
+  <PathStep>Email from order@ with a 30-day download link</PathStep>
+  <PathStep>Nothing to pack</PathStep>
+</Path>
+
+**Tee**
+
+<Path>
+  <PathStep>Stripe takes $30 and the buyer’s shipping address</PathStep>
+  <PathStep>Printify prints the shirt (often on hold)</PathStep>
+  <PathStep>Pack the hardcover</PathStep>
+  <PathStep>Download for Pirate Ship → labels at ship.pirateship.com</PathStep>
+  <PathStep>Import tracking (or mark shipped)</PathStep>
+</Path>
 
 The WOT TEAM is not automatically copied on buyer emails. Watch the dashboard and Stripe. A copy of shopper mail lands at `admin@` → `hopkinstinka@gmail.com`.
 
@@ -44,5 +47,3 @@ Orders can have no dashboard user attached. That is correct. Guest customers sho
 The site is still on **Stripe test**. Real cards will not work until live keys are on Vercel. That is the first item on [What is left](/todo).
 
 If Buy Now is a blank box: do not touch Printify. Text SAVAGE — usually a Stripe key marked Sensitive in the host.
-
-More: [Stripe](/stripe) · [Day to day](/day-to-day)
